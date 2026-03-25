@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G Physics Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>G Physics Lab ⚛️</h1>
+      <p class="subtitulo">Matemática, Física e Química com resolução completa</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="abrirAba('matematica', this)">Matemática</button>
+      <button class="tab-btn" onclick="abrirAba('fisica', this)">Física</button>
+      <button class="tab-btn" onclick="abrirAba('quimica', this)">Química</button>
+    </nav>
+
+    <!-- MATEMÁTICA -->
+    <section id="matematica" class="tab-content active">
+      <section class="card">
+        <h2>🧮 Operações e Funções</h2>
+        <div class="grid">
+          <input id="mathA" type="number" placeholder="Número A">
+          <input id="mathB" type="number" placeholder="Número B">
+        </div>
+        <div class="actions">
+          <button onclick="mathAdd()">Somar</button>
+          <button onclick="mathSub()">Subtrair</button>
+          <button onclick="mathMul()">Multiplicar</button>
+          <button onclick="mathDiv()">Dividir</button>
+          <button onclick="mathPow()">Potência</button>
+          <button onclick="mathRoot()">Raiz quadrada</button>
+          <button onclick="mathPercent()">A% de B</button>
+          <button onclick="mathLog10()">Log</button>
+          <button onclick="mathLn()">Ln</button>
+          <button onclick="mathSin()">Seno</button>
+          <button onclick="mathCos()">Cosseno</button>
+          <button onclick="mathTan()">Tangente</button>
+          <button onclick="mathFactorial()">Fatorial</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📐 Equação do 2º grau</h2>
+        <div class="grid">
+          <input id="bhaA" type="number" placeholder="a">
+          <input id="bhaB" type="number" placeholder="b">
+          <input id="bhaC" type="number" placeholder="c">
+          <button onclick="solveQuadratic()">Resolver</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📏 Geometria</h2>
+        <div class="grid">
+          <input id="rectBase" type="number" placeholder="Base do retângulo">
+          <input id="rectHeight" type="number" placeholder="Altura do retângulo">
+          <button onclick="areaRectangle()">Área do retângulo</button>
+
+          <input id="triBase" type="number" placeholder="Base do triângulo">
+          <input id="triHeight" type="number" placeholder="Altura do triângulo">
+          <button onclick="areaTriangle()">Área do triângulo</button>
+
+          <input id="circleRadius" type="number" placeholder="Raio do círculo">
+          <div></div>
+          <button onclick="areaCircle()">Área do círculo</button>
+
+          <input id="pitA" type="number" placeholder="Cateto A">
+          <input id="pitB" type="number" placeholder="Cateto B">
+          <button onclick="pythagoras()">Hipotenusa</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📈 Progressões</h2>
+        <div class="grid">
+          <input id="paA1" type="number" placeholder="Primeiro termo da PA">
+          <input id="paR" type="number" placeholder="Razão da PA">
+          <input id="paN" type="number" placeholder="Número de termos">
+          <button onclick="solvePA()">PA</button>
+
+          <input id="pgA1" type="number" placeholder="Primeiro termo da PG">
+          <input id="pgQ" type="number" placeholder="Razão da PG">
+          <input id="pgN" type="number" placeholder="Número de termos">
+          <button onclick="solvePG()">PG</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- FÍSICA -->
+    <section id="fisica" class="tab-content">
+      <section class="card">
+        <h2>🚗 Cinemática</h2>
+        <div class="grid">
+          <input id="kinDistance" type="number" placeholder="Distância">
+          <select id="kinDistanceUnit">
+            <option value="m">metros (m)</option>
+            <option value="km">quilômetros (km)</option>
+            <option value="mi">milhas (mi)</option>
+          </select>
+
+          <input id="kinTime" type="number" placeholder="Tempo">
+          <select id="kinTimeUnit">
+            <option value="s">segundos (s)</option>
+            <option value="min">minutos (min)</option>
+            <option value="h">horas (h)</option>
+            <option value="ms">milissegundos (ms)</option>
+            <option value="day">dias</option>
+          </select>
+
+          <select id="kinVelOut">
+            <option value="ms">resultado em m/s</option>
+            <option value="kmh">resultado em km/h</option>
+            <option value="mih">resultado em mi/h</option>
+          </select>
+
+          <button onclick="physicsAverageVelocity()">Velocidade média</button>
+
+          <input id="kinVelocity" type="number" placeholder="Velocidade">
+          <select id="kinVelocityUnit">
+            <option value="ms">m/s</option>
+            <option value="kmh">km/h</option>
+            <option value="mih">mi/h</option>
+          </select>
+
+          <input id="kinTime2" type="number" placeholder="Tempo">
+          <select id="kinTime2Unit">
+            <option value="s">segundos (s)</option>
+            <option value="min">minutos (min)</option>
+            <option value="h">horas (h)</option>
+            <option value="ms">milissegundos (ms)</option>
+            <option value="day">dias</option>
+          </select>
+
+          <select id="kinDistOut">
+            <option value="m">resultado em m</option>
+            <option value="km">resultado em km</option>
+            <option value="mi">resultado em mi</option>
+          </select>
+
+          <button onclick="physicsDistance()">Distância</button>
+
+          <input id="mruvV0" type="number" placeholder="Velocidade inicial (m/s)">
+          <input id="mruvA" type="number" placeholder="Aceleração (m/s²)">
+          <input id="mruvT" type="number" placeholder="Tempo (s)">
+          <button onclick="physicsFinalVelocity()">Velocidade final</button>
+
+          <input id="mruvS0" type="number" placeholder="Posição inicial (m)">
+          <input id="mruvV0Space" type="number" placeholder="Velocidade inicial (m/s)">
+          <input id="mruvASpace" type="number" placeholder="Aceleração (m/s²)">
+          <input id="mruvTSpace" type="number" placeholder="Tempo (s)">
+          <button onclick="physicsMRUVSpace()">Posição no MRUV</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🔧 Dinâmica e Energia</h2>
+        <div class="grid">
+          <input id="forceMass" type="number" placeholder="Massa">
+          <select id="forceMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="forceAcc" type="number" placeholder="Aceleração (m/s²)">
+          <button onclick="physicsForce()">Força</button>
+
+          <input id="keMass" type="number" placeholder="Massa">
+          <select id="keMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="keVel" type="number" placeholder="Velocidade (m/s)">
+          <button onclick="physicsKineticEnergy()">Energia cinética</button>
+
+          <input id="peMass" type="number" placeholder="Massa">
+          <select id="peMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="peG" type="number" placeholder="Gravidade (m/s²)">
+          <input id="peH" type="number" placeholder="Altura (m)">
+          <button onclick="physicsPotentialEnergy()">Energia potencial</button>
+
+          <input id="workF" type="number" placeholder="Força (N)">
+          <input id="workD" type="number" placeholder="Deslocamento (m)">
+          <button onclick="physicsWork()">Trabalho</button>
+
+          <input id="powerWork" type="number" placeholder="Trabalho (J)">
+          <input id="powerTime" type="number" placeholder="Tempo (s)">
+          <button onclick="physicsPower()">Potência</button>
+
+          <input id="momentumMass" type="number" placeholder="Massa">
+          <select id="momentumMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="momentumVel" type="number" placeholder="Velocidade (m/s)">
+          <button onclick="physicsMomentum()">Quantidade de movimento</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🪐 Gravitação e Fluidos</h2>
+        <div class="grid">
+          <input id="gravM1" type="number" placeholder="Massa 1 (kg)">
+          <input id="gravM2" type="number" placeholder="Massa 2 (kg)">
+          <input id="gravR" type="number" placeholder="Distância entre centros (m)">
+          <button onclick="physicsGravitation()">Força gravitacional</button>
+
+          <input id="densMass" type="number" placeholder="Massa">
+          <select id="densMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="densVol" type="number" placeholder="Volume (m³)">
+          <button onclick="physicsDensity()">Densidade</button>
+
+          <input id="pressF" type="number" placeholder="Força (N)">
+          <input id="pressA" type="number" placeholder="Área (m²)">
+          <button onclick="physicsPressure()">Pressão</button>
+
+          <input id="hydroD" type="number" placeholder="Densidade do fluido (kg/m³)">
+          <input id="hydroG" type="number" placeholder="Gravidade (m/s²)">
+          <input id="hydroH" type="number" placeholder="Profundidade (m)">
+          <button onclick="physicsHydroPressure()">Pressão hidrostática</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🌡️ Termologia</h2>
+        <div class="grid">
+          <input id="heatMass" type="number" placeholder="Massa">
+          <select id="heatMassUnit">
+            <option value="kg">quilograma (kg)</option>
+            <option value="g">grama (g)</option>
+            <option value="mg">miligrama (mg)</option>
+            <option value="t">tonelada (t)</option>
+            <option value="lb">libra (lb)</option>
+            <option value="oz">onça (oz)</option>
+          </select>
+          <input id="heatC" type="number" placeholder="Calor específico (J/kg·°C)">
+          <input id="heatTi" type="number" placeholder="Temperatura inicial">
+          <select id="heatTiUnit">
+            <option value="C">°C</option>
+            <option value="F">°F</option>
+            <option value="K">K</option>
+          </select>
+          <input id="heatTf" type="number" placeholder="Temperatura final">
+          <select id="heatTfUnit">
+            <option value="C">°C</option>
+            <option value="F">°F</option>
+            <option value="K">K</option>
+          </select>
+          <button onclick="physicsHeat()">Quantidade de calor</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>⚡ Eletricidade</h2>
+        <div class="grid">
+          <input id="ohmV" type="number" placeholder="Tensão (V)">
+          <input id="ohmR" type="number" placeholder="Resistência (Ω)">
+          <button onclick="physicsCurrent()">Corrente pela Lei de Ohm</button>
+
+          <input id="ohmI" type="number" placeholder="Corrente (A)">
+          <input id="ohmR2" type="number" placeholder="Resistência (Ω)">
+          <button onclick="physicsVoltage()">Tensão pela Lei de Ohm</button>
+
+          <input id="powerV" type="number" placeholder="Tensão (V)">
+          <input id="powerI" type="number" placeholder="Corrente (A)">
+          <button onclick="physicsElectricPower()">Potência elétrica</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>〰️ Ondas e Óptica</h2>
+        <div class="grid">
+          <input id="waveF" type="number" placeholder="Frequência (Hz)">
+          <input id="waveL" type="number" placeholder="Comprimento de onda (m)">
+          <button onclick="physicsWaveSpeed()">Velocidade da onda</button>
+
+          <input id="refractionV" type="number" placeholder="Velocidade da luz no meio (m/s)">
+          <div></div>
+          <button onclick="physicsRefraction()">Índice de refração</button>
+
+          <input id="lensF" type="number" placeholder="Distância focal (m)">
+          <div></div>
+          <button onclick="physicsLensPower()">Grau da lente</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>⚛️ Física Quântica e Nuclear</h2>
+        <div class="grid">
+          <input id="quantumF" type="number" placeholder="Frequência (Hz)">
+          <button onclick="physicsPhotonEnergy()">Energia do fóton</button>
+
+          <input id="quantumLambda" type="number" placeholder="Comprimento de onda (m)">
+          <button onclick="physicsWaveEnergy()">Energia por comprimento de onda</button>
+
+          <input id="deBroglieM" type="number" placeholder="Massa da partícula (kg)">
+          <input id="deBroglieV" type="number" placeholder="Velocidade (m/s)">
+          <button onclick="physicsDeBroglie()">Comprimento de onda de de Broglie</button>
+
+          <input id="photoF" type="number" placeholder="Frequência da luz (Hz)">
+          <input id="photoF0" type="number" placeholder="Frequência de corte (Hz)">
+          <button onclick="physicsPhotoelectric()">Efeito fotoelétrico</button>
+
+          <input id="nuclearMass" type="number" placeholder="Defeito de massa (kg)">
+          <button onclick="physicsNuclearEnergy()">Energia nuclear</button>
+
+          <input id="decayM0" type="number" placeholder="Massa inicial">
+          <input id="decayHalf" type="number" placeholder="Meia-vida">
+          <input id="decayT" type="number" placeholder="Tempo decorrido">
+          <button onclick="physicsDecay()">Decaimento radioativo</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- QUÍMICA -->
+    <section id="quimica" class="tab-content">
+      <section class="card">
+        <h2>🧪 Química Geral</h2>
+        <div class="grid">
+          <input id="chemMass" type="number" placeholder="Massa da substância (g)">
+          <input id="chemMolarMass" type="number" placeholder="Massa molar (g/mol)">
+          <button onclick="chemMol()">Quantidade de mol</button>
+
+          <input id="chemMolValue" type="number" placeholder="Quantidade de mol">
+          <input id="chemMolarMass2" type="number" placeholder="Massa molar (g/mol)">
+          <button onclick="chemMass()">Massa</button>
+
+          <input id="chemParticlesMol" type="number" placeholder="Quantidade de mol">
+          <div></div>
+          <button onclick="chemParticles()">Número de partículas</button>
+
+          <input id="stoMassKnown" type="number" placeholder="Massa conhecida (g)">
+          <input id="stoMolarKnown" type="number" placeholder="Massa molar conhecida (g/mol)">
+          <input id="stoMolarWanted" type="number" placeholder="Massa molar desejada (g/mol)">
+          <button onclick="chemStoichiometry()">Estequiometria simples</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🧫 Soluções, pH e Gases</h2>
+        <div class="grid">
+          <input id="solMol" type="number" placeholder="Quantidade de mol do soluto">
+          <input id="solVolume" type="number" placeholder="Volume da solução (L)">
+          <button onclick="chemMolarConcentration()">Concentração molar</button>
+
+          <input id="solMass" type="number" placeholder="Massa do soluto (g)">
+          <input id="solVolume2" type="number" placeholder="Volume da solução (L)">
+          <button onclick="chemCommonConcentration()">Concentração comum</button>
+
+          <input id="percentSolute" type="number" placeholder="Massa do soluto (g)">
+          <input id="percentSolution" type="number" placeholder="Massa da solução (g)">
+          <button onclick="chemPercent()">Teor percentual</button>
+
+          <input id="phH" type="number" placeholder="[H+] em mol/L">
+          <div></div>
+          <button onclick="chemPH()">pH</button>
+
+          <input id="gasN" type="number" placeholder="Mol">
+          <input id="gasT" type="number" placeholder="Temperatura (K)">
+          <input id="gasV" type="number" placeholder="Volume (L)">
+          <button onclick="chemGasPressure()">Pressão do gás</button>
+
+          <input id="dilutionC1" type="number" placeholder="Concentração inicial (mol/L)">
+          <input id="dilutionV1" type="number" placeholder="Volume inicial (L)">
+          <input id="dilutionC2" type="number" placeholder="Concentração final (mol/L)">
+          <button onclick="chemDilution()">Volume final na diluição</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="card result-card">
+      <h2>Resolução</h2>
+      <pre id="resultBox">A resolução vai aparecer aqui.</pre>
+    </section>
+
+    <footer class="footer">
+      Site criado por Gustavo Gomes © 2026
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  background-image: url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  color: #00eaff;
+  font-size: 42px;
+}
+
+.hero p {
+  margin: 0;
+  color: #d7f8ff;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #14304d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #00eaff;
+  color: #001319;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.card {
+  background: rgba(12, 19, 40, 0.88);
+  border: 1px solid rgba(0, 234, 255, 0.18);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 18px rgba(0, 234, 255, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #00eaff;
+  font-size: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+input,
+select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2e4483;
+  background: rgba(7, 13, 32, 0.95);
+  color: white;
+  outline: none;
+}
+
+input::placeholder {
+  color: #c9d7ff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #00eaff;
+  color: #001319;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.result-card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  font-size: 17px;
+  background: rgba(7, 13, 32, 0.72);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #2e4483;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #d8f6ff;
+}
